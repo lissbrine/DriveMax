@@ -1,3 +1,22 @@
-node_modules
-dist
-my-project
+# Dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Build files
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local files
+.DS_Store
+Thumbs.db
+
+# Old setup folder
+my-project/
