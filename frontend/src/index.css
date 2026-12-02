@@ -945,3 +945,52 @@ select:focus-visible {
     }
 
 }
+
+/* =========================================
+   LOADING SCREEN
+   ========================================= */
+
+.loading-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: var(--background);
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+.loading-spinner {
+    width: 44px;
+    height: 44px;
+    border: 3px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.error-text {
+    color: #f87171;
+    max-width: 420px;
+    text-align: center;
+    line-height: 1.7;
+}
+
+/* =========================================
+   FORM ERROR MESSAGE
+   ========================================= */
+
+.form-error {
+    background: rgba(248, 113, 113, 0.1);
+    border: 1px solid rgba(248, 113, 113, 0.3);
+    color: #f87171;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+}

@@ -1,0 +1,46 @@
+// DriveMax - Prisma schema
+// PostgreSQL database
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Car {
+  id           Int      @id @default(autoincrement())
+  name         String
+  brand        String
+  year         Int
+  priceValue   Int      @map("price_value")
+  mileageKm    Int      @map("mileage_km")
+  transmission String   @default("Automatic")
+  fuel         String   @default("Petrol")
+  color        String   @default("Black")
+  description  String
+  image        String
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  enquiries     Enquiry[]
+
+  @@map("cars")
+}
+
+model Enquiry {
+  id        Int      @id @default(autoincrement())
+  name      String
+  phone     String
+  email     String
+  message   String
+  carId     Int?     @map("car_id")
+  status    String   @default("new") // new | contacted | closed
+  createdAt DateTime @default(now()) @map("created_at")
+
+  car Car? @relation(fields: [carId], references: [id], onDelete: SetNull)
+
+  @@map("enquiries")
+}
